@@ -7,6 +7,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:streak/app/theme/app_tokens.dart';
 import 'package:streak/app/classic_nav_bar.dart';
+import 'package:streak/app/claude_button.dart';
 import 'package:streak/app/glass_watch.dart';
 import 'package:streak/core/express/express_nav.dart';
 import 'package:streak/core/express/express_shapes.dart';
@@ -484,7 +485,12 @@ Widget _pageOf(_Tab tab) => switch (tab) {
       _Tab.today => const HomePage(),
       _Tab.todos => const TodosPage(),
       _Tab.plan => const DayTimelinePage(),
-      _Tab.stats => const StatisticsPage(),
+      _Tab.stats => const Stack(
+          children: [
+            StatisticsPage(),
+            Positioned(right: 16, bottom: 110, child: ClaudeButton()),
+          ],
+        ),
       _Tab.settings => const SettingsPage(),
     };
 
